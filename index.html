@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>YATHARTH ❤️ My Bollywood Love</title>
+<style>
+body {
+  margin:0;
+  overflow:hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #1e0033, #000000);
+  color:white;
+  text-align:center;
+}
+
+h1 {
+  margin-top:50px;
+  font-size:2.3rem;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px pink; }
+  to { text-shadow: 0 0 30px hotpink; }
+}
+
+#gameArea {
+  position:relative;
+  width:100%;
+  height:60vh;
+}
+
+.heart {
+  position:absolute;
+  font-size:28px;
+  cursor:pointer;
+  animation:fall 4s linear forwards;
+}
+
+@keyframes fall {
+  from { top:-40px; }
+  to { top:100vh; }
+}
+
+#score {
+  margin-top:10px;
+  font-size:18px;
+}
+
+#proposal {
+  display:none;
+  margin-top:80px;
+  font-size:24px;
+  padding:20px;
+}
+
+button {
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  margin-top:20px;
+  background:white;
+  color:#e60073;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>YATHARTH ❤️ Catch My Dil!</h1>
+<div id="score">Hearts: 0 / 12</div>
+<div id="gameArea"></div>
+
+<div id="proposal">
+  <p>🎬 Background Music Intensifies...</p>
+  <p>"YATHARTH… tum meri zindagi ki heroine ho."</p>
+  <p>"Main filmy ho sakta hoon… par mera pyaar real hai."</p>
+  <p>Will you be mine forever? 💖</p>
+  <button onclick="finalScene()">YES 💍</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e4b8b5a5.mp3?filename=romantic-11157.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let score=0;
+const total=12;
+const gameArea=document.getElementById("gameArea");
+const scoreDisplay=document.getElementById("score");
+const proposal=document.getElementById("proposal");
+const music=document.getElementById("bgMusic");
+
+document.body.addEventListener("click",()=>{
+  music.play();
+},{once:true});
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText="💖";
+  heart.style.left=Math.random()*(window.innerWidth-40)+"px";
+  heart.onclick=()=>{
+    heart.remove();
+    score++;
+    scoreDisplay.innerText="Hearts: "+score+" / 12";
+    if(score===total){
+      showProposal();
+    }
+  };
+  gameArea.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+}
+
+function showProposal(){
+  gameArea.style.display="none";
+  scoreDisplay.style.display="none";
+  proposal.style.display="block";
+}
+
+function finalScene(){
+  document.body.innerHTML="<h1 style='margin-top:200px;'>YATHARTH ❤️ You Are My Forever.</h1><h2>Our Bollywood Ending ✨🎬</h2>";
+}
+
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html> 
