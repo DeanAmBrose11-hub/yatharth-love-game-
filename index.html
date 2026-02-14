@@ -9,56 +9,45 @@
 body{
   margin:0;
   overflow:hidden;
-  font-family:Arial, sans-serif;
   background:black;
+  font-family:Arial, sans-serif;
   color:white;
+}
+
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
   text-align:center;
 }
 
-/* Star background */
-.star{
-  position:absolute;
-  background:white;
-  width:2px;
-  height:2px;
-  animation: twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle{
-  from{opacity:0.2;}
-  to{opacity:1;}
-}
-
 h1{
-  margin-top:40px;
-  font-size:2rem;
-  text-shadow:0 0 20px hotpink;
-}
-
-#startScreen{
-  margin-top:150px;
+  font-size:32px;
+  line-height:1.4;
 }
 
 button{
   padding:15px 30px;
+  font-size:18px;
   border:none;
   border-radius:30px;
-  font-size:18px;
-  margin-top:20px;
   background:white;
   color:#e60073;
+  margin:10px;
 }
 
 #gameArea{
-  position:relative;
+  position:absolute;
   width:100%;
-  height:60vh;
+  height:100%;
   display:none;
 }
 
 .heart{
   position:absolute;
-  font-size:45px;
+  font-size:42px;
   animation:fall 5s linear forwards;
 }
 
@@ -67,144 +56,154 @@ button{
   to{top:100vh;}
 }
 
-#score{
-  display:none;
-  margin-top:10px;
-}
-
-#proposal{
-  display:none;
-  margin-top:50px;
-  font-size:22px;
-  padding:20px;
-}
-
-.runaway{
+canvas{
   position:absolute;
+  top:0;
+  left:0;
 }
 </style>
 </head>
 
 <body>
 
-<h1>YATHARTH ❤️ A Surprise From Rachna</h1>
-
-<div id="startScreen">
+<div id="startScreen" class="center">
+  <h1>YATHARTH ❤️<br>A Surprise From Rachna</h1>
   <button onclick="startGame()">Start The Love Story 🎬</button>
 </div>
 
-<div id="score">Hearts: 0 / 10</div>
 <div id="gameArea"></div>
 
-<div id="proposal">
-  <p id="typedText"></p>
-  <button id="yesBtn" onclick="finalScene()">YES 💍</button>
-  <button id="noBtn" class="runaway">NO 😜</button>
+<div id="proposal" class="center" style="display:none;">
+  <h1 id="typedText"></h1>
+  <button id="noBtn">NO 😜</button>
 </div>
 
-<audio id="bgMusic" loop>
-  <source src="https://cdn.pixabay.com/audio/2023/03/28/audio_2b6b4c3e4a.mp3" type="audio/mp3">
+<canvas id="fireworks"></canvas>
+
+<audio id="bgMusic" preload="auto" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-love-romance-1206.mp3" type="audio/mp3">
 </audio>
 
-<audio id="popSound">
-  <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_7f6dcd7c5c.mp3" type="audio/mp3">
+<audio id="popSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-up-alert-notification-2357.mp3" type="audio/mp3">
 </audio>
 
 <script>
 let score=0;
-const total=10;
+let noClicks=0;
 const gameArea=document.getElementById("gameArea");
-const scoreDisplay=document.getElementById("score");
 const proposal=document.getElementById("proposal");
 const music=document.getElementById("bgMusic");
 const pop=document.getElementById("popSound");
 const typed=document.getElementById("typedText");
+const noBtn=document.getElementById("noBtn");
 
-/* Create Stars */
-for(let i=0;i<120;i++){
-  let star=document.createElement("div");
-  star.classList.add("star");
-  star.style.left=Math.random()*window.innerWidth+"px";
-  star.style.top=Math.random()*window.innerHeight+"px";
-  document.body.appendChild(star);
-}
-
+/* START GAME */
 function startGame(){
+  music.load();
+  music.play();
   document.getElementById("startScreen").style.display="none";
   gameArea.style.display="block";
-  scoreDisplay.style.display="block";
-  music.play();
-  setInterval(createHeart,900);
+  setInterval(createHeart,800);
 }
 
+/* HEART GAME */
 function createHeart(){
   const heart=document.createElement("div");
   heart.classList.add("heart");
   heart.innerText="💖";
   heart.style.left=Math.random()*(window.innerWidth-50)+"px";
 
-  heart.addEventListener("click",catchHeart);
-  heart.addEventListener("touchstart",catchHeart);
-
-  function catchHeart(e){
-    e.stopPropagation();
+  heart.onclick=()=>{
+    pop.currentTime=0;
     pop.play();
     heart.remove();
     score++;
-    scoreDisplay.innerText="Hearts: "+score+" / 10";
-    if(score===total){
+    if(score===8){
       showProposal();
     }
-  }
+  };
 
   gameArea.appendChild(heart);
   setTimeout(()=>heart.remove(),5000);
 }
 
+/* SHOW PROPOSAL */
 function showProposal(){
   gameArea.style.display="none";
-  scoreDisplay.style.display="none";
   proposal.style.display="block";
   typeText();
 }
 
+/* TYPING EFFECT */
 function typeText(){
-  let text = "YATHARTH… tum meri zindagi ke hero ho. Main Rachna hoon… aur tum mere dil ka permanent lead role. Picture abhi baaki hai mere hero… Will you stay mine forever? ❤️";
+  let text="YATHARTH… tum meri zindagi ke hero ho. Main Rachna hoon… aur tum mere dil ka permanent lead role. Will you stay mine forever? ❤️";
   let i=0;
   let typing=setInterval(()=>{
     typed.innerHTML+=text.charAt(i);
     i++;
     if(i>=text.length) clearInterval(typing);
-  },50);
+  },40);
 }
 
-/* Runaway NO button */
-const noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("mouseover",moveNo);
-noBtn.addEventListener("touchstart",moveNo);
+/* RUNAWAY NO BUTTON */
+noBtn.onclick=function(){
+  noClicks++;
+  if(noClicks<5){
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*(window.innerWidth-120)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-120)+"px";
+  }else{
+    noBtn.style.display="none";
+    let yes=document.createElement("button");
+    yes.innerText="YES 💍";
+    yes.style.fontSize="28px";
+    yes.onclick=finalScene;
+    proposal.appendChild(yes);
+  }
+};
 
-function moveNo(){
-  noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
-  noBtn.style.top=Math.random()*(window.innerHeight-100)+"px";
-}
-
+/* FINAL SCENE */
 function finalScene(){
-  document.body.innerHTML="<h1 style='margin-top:200px;'>YATHARTH ❤️ You Are Rachna’s Forever Hero.</h1><h2>Our Bollywood Love Story Begins Now 🎆🎬</h2>";
-  fireworks();
+  document.body.innerHTML=
+  "<div class='center'><h1 style='font-size:36px;'>YATHARTH ❤️ You Are Rachna’s Forever Hero.</h1>"+
+  "<h2 style='margin-top:20px;'>Our Bollywood Love Story Begins Now 🎆🎬</h2></div>"+
+  "<canvas id='fireworks'></canvas>";
+  launchFireworks();
 }
 
-/* Fireworks */
-function fireworks(){
+/* REAL FIREWORKS */
+function launchFireworks(){
+  const canvas=document.getElementById("fireworks");
+  const ctx=canvas.getContext("2d");
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+
+  function explode(x,y){
+    for(let i=0;i<60;i++){
+      let angle=Math.random()*2*Math.PI;
+      let speed=Math.random()*6;
+      let dx=Math.cos(angle)*speed;
+      let dy=Math.sin(angle)*speed;
+      let life=40;
+
+      let px=x;
+      let py=y;
+
+      let interval=setInterval(()=>{
+        ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+        ctx.fillRect(px,py,3,3);
+        px+=dx;
+        py+=dy;
+        life--;
+        if(life<=0) clearInterval(interval);
+      },20);
+    }
+  }
+
   setInterval(()=>{
-    let spark=document.createElement("div");
-    spark.innerHTML="✨";
-    spark.style.position="absolute";
-    spark.style.left=Math.random()*window.innerWidth+"px";
-    spark.style.top=Math.random()*window.innerHeight+"px";
-    spark.style.fontSize="20px";
-    document.body.appendChild(spark);
-    setTimeout(()=>spark.remove(),1000);
-  },200);
+    explode(Math.random()*canvas.width, Math.random()*canvas.height/2);
+  },600);
 }
 </script>
 
