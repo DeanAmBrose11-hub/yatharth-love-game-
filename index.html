@@ -2,43 +2,41 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>YATHARTH ❤️ My Bollywood Love</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For YATHARTH ❤️ From Rachna</title>
+
 <style>
 body {
   margin:0;
   overflow:hidden;
-  font-family: 'Segoe UI', sans-serif;
-  background: radial-gradient(circle at top, #1e0033, #000000);
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #1a0026, #000000);
   color:white;
   text-align:center;
+  touch-action: manipulation;
 }
 
 h1 {
-  margin-top:50px;
-  font-size:2.3rem;
-  animation: glow 2s infinite alternate;
+  margin-top:40px;
+  font-size:2rem;
+  text-shadow:0 0 20px hotpink;
 }
-
-@keyframes glow {
-  from { text-shadow: 0 0 10px pink; }
-  to { text-shadow: 0 0 30px hotpink; }
-} 
 
 #gameArea {
   position:relative;
   width:100%;
-  height:60vh;
+  height:65vh;
 }
 
 .heart {
   position:absolute;
-  font-size:28px;
+  font-size:42px;
   cursor:pointer;
-  animation:fall 4s linear forwards;
+  animation:fall 5s linear forwards;
 }
 
 @keyframes fall {
-  from { top:-40px; }
+  from { top:-60px; }
   to { top:100vh; }
 }
 
@@ -49,8 +47,8 @@ h1 {
 
 #proposal {
   display:none;
-  margin-top:80px;
-  font-size:24px;
+  margin-top:60px;
+  font-size:22px;
   padding:20px;
 }
 
@@ -62,22 +60,22 @@ button {
   margin-top:20px;
   background:white;
   color:#e60073;
-  cursor:pointer;
 }
 </style>
 </head>
 
 <body>
 
-<h1>YATHARTH ❤️ Catch My Dil!</h1>
-<div id="score">Hearts: 0 / 12</div>
+<h1>YATHARTH ❤️ Catch Rachna's Dil!</h1>
+<div id="score">Hearts: 0 / 10</div>
 <div id="gameArea"></div>
 
 <div id="proposal">
   <p>🎬 Background Music Intensifies...</p>
-  <p>"YATHARTH… tum meri zindagi ki heroine ho."</p>
-  <p>"Main filmy ho sakta hoon… par mera pyaar real hai."</p>
-  <p>Will you be mine forever? 💖</p>
+  <p>"YATHARTH… tum meri zindagi ke hero ho."</p>
+  <p>"Main Rachna hoon… aur tum mere dil ka permanent lead role."</p>
+  <p>"Picture abhi baaki hai mere hero…"</p>
+  <p>Will you stay mine forever? ❤️</p>
   <button onclick="finalScene()">YES 💍</button>
 </div>
 
@@ -87,7 +85,7 @@ button {
 
 <script>
 let score=0;
-const total=12;
+const total=10;
 const gameArea=document.getElementById("gameArea");
 const scoreDisplay=document.getElementById("score");
 const proposal=document.getElementById("proposal");
@@ -101,17 +99,22 @@ function createHeart(){
   const heart=document.createElement("div");
   heart.classList.add("heart");
   heart.innerText="💖";
-  heart.style.left=Math.random()*(window.innerWidth-40)+"px";
-  heart.onclick=()=>{
+  heart.style.left=Math.random()*(window.innerWidth-50)+"px";
+
+  heart.addEventListener("touchstart", catchHeart);
+  heart.addEventListener("click", catchHeart);
+
+  function catchHeart(){
     heart.remove();
     score++;
-    scoreDisplay.innerText="Hearts: "+score+" / 12";
+    scoreDisplay.innerText="Hearts: "+score+" / 10";
     if(score===total){
       showProposal();
     }
-  };
+  }
+
   gameArea.appendChild(heart);
-  setTimeout(()=>heart.remove(),4000);
+  setTimeout(()=>heart.remove(),5000);
 }
 
 function showProposal(){
@@ -121,11 +124,11 @@ function showProposal(){
 }
 
 function finalScene(){
-  document.body.innerHTML="<h1 style='margin-top:200px;'>YATHARTH ❤️ You Are My Forever.</h1><h2>Our Bollywood Ending ✨🎬</h2>";
+  document.body.innerHTML="<h1 style='margin-top:200px;'>YATHARTH ❤️ You Are Rachna’s Forever Hero.</h1><h2>Our Bollywood Love Story Begins Now ✨🎬</h2>";
 }
 
-setInterval(createHeart,700);
+setInterval(createHeart,900);
 </script>
 
 </body>
-</html> 
+</html>
